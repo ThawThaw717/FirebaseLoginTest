@@ -1,0 +1,137 @@
+/*Authpage.css*/
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-page::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    /*top-bottom-left-right: 0*/
+    background: repeating-linear-gradient(45deg,
+            transparent,
+            transparent 60px,
+            rgba(6, 233, 47, 0.11) 60px,
+            rgba(254, 115, 2, 0.15) 61px);
+}
+
+.auth-container {
+    position: relative;
+    border: 1px solid green;
+    background-color: rgb(7, 39, 28);
+    max-width: 350px;
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+    box-shadow: 0 -10px 10px rgb(3, 70, 3);
+    padding: 2rem;
+
+}
+
+.auth-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(6, 233, 47, 0.8), transparent);
+}
+
+.auth-header {
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.auth-header .emoji {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.auth-header .h1 {
+    font-weight: bold;
+    color: aquamarine;
+    text-shadow: 0px 5px 10px 5px rgb(38, 227, 38);
+}
+
+.auth-header .text {
+    font-size: 0.8rem;
+    color: rgb(185, 175, 175);
+}
+
+.auth-button {
+    display: flex;
+    border-bottom: 1px solid gray;
+    margin-bottom: 20px;
+}
+
+.auth-button button {
+    flex: 1;
+    /* 1 1 0 */
+    cursor: pointer;
+    font-size: 1.1rem;
+    background: transparent;
+    color: rgb(118, 157, 118);
+    border: none;
+    padding: 15px 0;
+    border-bottom: 2px solid transparent;
+    transition: 0.3s;
+    position: relative;
+}
+
+
+.auth-button button:hover {
+    color: greenyellow;
+    border-bottom: 2px solid greenyellow;
+}
+
+.auth-button .active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 3px;
+    background-color: greenyellow;
+}
+
+.input-box {
+    margin-top: 20px;
+}
+
+.input-box label {
+    display: block;
+    font-size: 12px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    color: rgb(148, 195, 148);
+}
+
+.input-box input {
+    width: 100%;
+    background-color: rgb(24, 59, 24);
+    border: none;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+    border-radius: 3px;
+}
+
+.input-box button {
+    background: linear-gradient(90deg, transparent, rgba(6, 233, 47, 0.8), transparent);
+    border: none;
+    width: 100%;
+    padding: 0.5rem;
+    margin-top: 20px;
+    cursor: pointer;
+    color: rgb(229, 228, 228);
+    font-weight: bold;
+    font-size: 1rem;
+    border-radius: 2px;
+}
