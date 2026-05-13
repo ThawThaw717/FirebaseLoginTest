@@ -1,8 +1,9 @@
 import "./gallery.css"
 import { IMAGES } from "./images"
 import FlipCard from "./FlipCard"
+import "./LadymidnightGallery.css"
 
-export default function Gallery(){
+export default function Gallery({user, onSignOut}){
     return(
         <div className="gallery">
             <div className="header">
@@ -11,7 +12,7 @@ export default function Gallery(){
                     <h3><i>Lady Midnight</i></h3>
                 </div>
                 <div className="header-right">
-                    <button className="signout-btn">SignOut</button>
+                    <button className="signout-btn" onClick={onSignOut}>SignOut</button>
                 </div>
             </div>
 
@@ -25,3 +26,5 @@ export default function Gallery(){
         </div>
     )
 }
+
+

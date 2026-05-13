@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { createUserWithEmailAndPassword } from "firebase/auth";
-import { auth } from "../firebase";
+import { createUserWithEmailAndPassword , updateProfile } from "firebase/auth";
+import { auth  } from "../firebase";
+
 
 export default function Signup(){
     const [name, setName] = useState("")
@@ -8,14 +9,25 @@ export default function Signup(){
     const [password, setPassword] = useState("")
     const [error, setError] = useState("")
     //error = false (empty string)
+
+   
     async function handleSignup() {
+        console.log("Button Click")
         if(!name || !email || !password){
             return setError("Please fill in all the boxes.")
         }
         try {
-            await createUserWithEmailAndPassword(auth , email , password)
-        }catch(err){
-            setError(err.message)
+            const cred = await createUserWithEmailAndPassword(auth, email, password);
+            console.log(cred.user)
+            await updateProfile(cred.user, { displayName: name });
+            //await cred.user.reload();
+
+            //console.log("Auth.current",auth.currentUser.displayName); 
+            console.log( cred.user.displayName)
+
+        } catch (e) {
+            console.log(e.message)
+            setError(e.message);
         }
     }
 

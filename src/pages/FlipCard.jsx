@@ -1,3 +1,5 @@
+import "./FlipCard.css"
+
 export default function FlipCard({ item }) {
     return(
         <div>

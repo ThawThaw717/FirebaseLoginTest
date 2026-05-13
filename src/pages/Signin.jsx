@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase";
-import { useNavigate } from "react-router-dom";
+
 
 export default function Signin(){
 
@@ -9,7 +9,7 @@ export default function Signin(){
     const [password, setPassword] = useState("")
     const [error, setError] = useState("")
     
-    const navigate = useNavigate()
+    
     async function handleSignin(){
         if (!email || !password){
             return setError ("Please fill in all the boxes.")
@@ -17,7 +17,7 @@ export default function Signin(){
 
         try {
             await signInWithEmailAndPassword(auth , email , password)
-            navigate("/Gallery")
+           
         }
         catch(err) {
             setError(err.message)
